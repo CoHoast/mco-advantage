@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBM Corp | Industry-Leading Claims Management | SEEING IS BELIEVING™</title>
+    <meta name="description" content="Trusted for 27+ years by 38,000+ organizations. $5B+ in claims processed. The most comprehensive AI-powered claims management platform in the industry.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0a0f1a;
+            --secondary-dark: #1a2332;
+            --accent-blue: #00d4ff;
+            --accent-teal: #00ffcc;
+            --accent-gold: #ffd700;
+            --text-primary: #ffffff;
+            --text-secondary: #b3c7d9;
+            --text-muted: #8a9ab0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #0a0f1a 0%, #1a2332 50%, #2a3443 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-teal) 100%);
+            --gradient-hero: linear-gradient(135deg, #0a0f1a 0%, #1a2332 30%, #2a3443 60%, #1a2f4a 100%);
+            --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Glass Morphism Components */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .glass-subtle {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--gradient-accent);
+            color: var(--primary-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .cta-button-outline {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .cta-button-outline:hover {
+            background: var(--accent-blue);
+            color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="0.5" fill="%2300d4ff" opacity="0.1"><animate attributeName="r" values="0.5;2;0.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="0.8" fill="%2300ffcc" opacity="0.1"><animate attributeName="r" values="0.8;2.5;0.8" dur="4s" repeatCount="indefinite"/></circle><circle cx="40" cy="70" r="0.6" fill="%23ffd700" opacity="0.1"><animate attributeName="r" values="0.6;2.2;0.6" dur="5s" repeatCount="indefinite"/></circle><circle cx="70" cy="80" r="0.4" fill="%2300d4ff" opacity="0.1"><animate attributeName="r" values="0.4;1.8;0.4" dur="3.5s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title .highlight {
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 2rem;
+            max-width: 600px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: linear-gradient(180deg, rgba(26, 35, 50, 0.3) 0%, rgba(26, 35, 50, 0.1) 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: 3rem 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .trust-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .trust-badge i {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+
+        /* Product Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card.featured {
+            border: 2px solid var(--accent-blue);
+            background: linear-gradient(135deg, var(--glass-bg) 0%, rgba(0, 212, 255, 0.05) 100%);
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .product-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .product-features li {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-features i {
+            color: var(--accent-teal);
+            font-size: 0.8rem;
+        }
+
+        /* AI Innovation Section */
+        .ai-section {
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ai-feature {
+            text-align: center;
+            padding: 2rem;
+            background: var(--glass-subtle);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .ai-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .ai-feature i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .testimonial-company {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Stats Counter */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-counter {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-counter:hover {
+            transform: translateY(-5px);
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, var(--primary-dark) 0%, #0a0f1a 100%);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .trust-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .testimonials-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">PBM Corp</div>
+            <ul class="nav-menu">
+                <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                <li><a href="#innovation" class="nav-link">Innovation</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="cta-button">Request Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i>
+                <span>Now Enhanced with AI</span>
+            </div>
+            <h1 class="hero-title fade-in">
+                The Industry's Most <span class="highlight">Trusted Claims Platform</span>, Now AI-Powered
+            </h1>
+            <p class="hero-subtitle fade-in">
+                For 27 years, we've been the trusted backbone of claims management. Today, we're revolutionizing the industry with AI-powered intelligence that supercharges every aspect of your claims operations.
+            </p>
+            <div class="hero-cta fade-in">
+                <a href="#contact" class="cta-button">
+                    <i class="fas fa-rocket"></i>
+                    Request Demo
+                </a>
+                <a href="#solutions" class="cta-button cta-button-outline">
+                    <i class="fas fa-eye"></i>
+                    See Our Solutions
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item slide-in-left">
+                    <span class="stat-number">27+</span>
+                    <span class="stat-label">Years</span>
+                </div>
+                <div class="stat-item slide-in-left">
+                    <span class="stat-number">$5B+</span>
+                    <span class="stat-label">Processed</span>
+                </div>
+                <div class="stat-item slide-in-right">
+                    <span class="stat-number">38K+</span>
+                    <span class="stat-label">Clients</span>
+                </div>
+                <div class="stat-item slide-in-right">
+                    <span class="stat-number">98K+</span>
+                    <span class="stat-label">VEBA Members</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-content">
+                <div class="trust-badge">
+                    <i class="fab fa-aws"></i>
+                    <span>IBM Business Partner</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Trusted by 38,000+ Organizations Nationwide</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-award"></i>
+                    <span>OBWC Qualified Wellness Vendor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">SEEING IS BELIEVING™</h2>
+                <p class="section-subtitle">
+                    Founded in Cleveland, Ohio in 1998, PBM Corp has been at the forefront of claims management innovation for over two decades. We've processed millions of claims totaling over $5 billion in payments, serving as the trusted technology partner for employers, TPAs, and MCOs nationwide.
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="glass-subtle" style="padding: 2rem; text-align: center;">
+                    <i class="fas fa-history" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">Established Excellence</h4>
+                    <p style="color: var(--text-secondary);">27+ years of proven industry leadership in claims management and healthcare administration technology.</p>
+                </div>
+                <div class="glass-subtle" style="padding: 2rem; text-align: center;">
+                    <i class="fas fa-globe-americas" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">Nationwide Scale</h4>
+                    <p style="color: var(--text-secondary);">Supporting one of the largest VEBA accounts in the US with 98,000+ members for over 10 years.</p>
+                </div>
+                <div class="glass-subtle" style="padding: 2rem; text-align: center;">
+                    <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">Innovation Forward</h4>
+                    <p style="color: var(--text-secondary);">Continuously evolving our platform with cutting-edge AI and machine learning capabilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products/Solutions Section -->
+    <section id="solutions" class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Comprehensive Solutions Suite</h2>
+                <p class="section-subtitle">
+                    From workers' compensation to healthcare administration, our integrated platform handles every aspect of your claims lifecycle with unmatched precision and efficiency.
+                </p>
+            </div>
+            <div class="products-grid">
+                <!-- Claims Advantage - Featured -->
+                <div class="product-card featured fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="product-title">Claims Advantage™</h3>
+                    <p class="product-description">
+                        Our flagship comprehensive workers' compensation and claims management platform. The ONLY software with built-in Return to Work (RTW) and DODM Standards.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>FROI/SROI & EDI Processing</li>
+                        <li><i class="fas fa-check"></i>Electronic Billing & Repricing</li>
+                        <li><i class="fas fa-check"></i>ACH Payments & Authorizations</li>
+                        <li><i class="fas fa-check"></i>UR/MCM & Legal Review</li>
+                        <li><i class="fas fa-check"></i>RTW & DODM Standards (Exclusive)</li>
+                        <li><i class="fas fa-check"></i>Document Imaging & Management</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- My E-Docs -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="product-title">My E-Docs™</h3>
+                    <p class="product-description">
+                        Advanced document imaging and management platform with remote scanning capabilities and 24/7 access from any device.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>Remote Scanning Technology</li>
+                        <li><i class="fas fa-check"></i>24/7 Document Access</li>
+                        <li><i class="fas fa-check"></i>Route, Fax, Email, Print</li>
+                        <li><i class="fas fa-check"></i>Secure Cloud Storage</li>
+                        <li><i class="fas fa-check"></i>OCR & Search Capabilities</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- PBM Advantage -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="product-title">PBM Advantage™</h3>
+                    <p class="product-description">
+                        Complete online medical billing solution for physicians with paperless workflow from appointment scheduling to medical reporting.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>Paperless Workflow</li>
+                        <li><i class="fas fa-check"></i>Appointment Scheduling</li>
+                        <li><i class="fas fa-check"></i>Medical Reporting</li>
+                        <li><i class="fas fa-check"></i>Revenue Cycle Management</li>
+                        <li><i class="fas fa-check"></i>Practice Analytics</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- QuickPayNET -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="product-title">QuickPayNET®</h3>
+                    <p class="product-description">
+                        Patented CDHP/HSA self-funded health plan administration with point-of-service adjudication and payment processing.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>Point-of-Service Adjudication</li>
+                        <li><i class="fas fa-check"></i>HSA, HRA Management</li>
+                        <li><i class="fas fa-check"></i>Employer Trust Accounts</li>
+                        <li><i class="fas fa-check"></i>Real-time Payment Processing</li>
+                        <li><i class="fas fa-check"></i>Compliance Automation</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- StayFit Plan -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="product-title">StayFit Plan™</h3>
+                    <p class="product-description">
+                        OBWC Qualified Wellness Vendor program designed to improve employee health outcomes and reduce workers' compensation costs.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>OBWC Qualified Program</li>
+                        <li><i class="fas fa-check"></i>Health Risk Assessments</li>
+                        <li><i class="fas fa-check"></i>Biometric Screenings</li>
+                        <li><i class="fas fa-check"></i>Wellness Coaching</li>
+                        <li><i class="fas fa-check"></i>Cost Reduction Analytics</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- Advanced Health Assessment -->
+                <div class="product-card fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="product-title">Advanced Health Assessment™</h3>
+                    <p class="product-description">
+                        Next-generation wellness tool that replaces traditional HRA with comprehensive health analytics and personalized recommendations.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>Advanced Health Analytics</li>
+                        <li><i class="fas fa-check"></i>Personalized Recommendations</li>
+                        <li><i class="fas fa-check"></i>Risk Stratification</li>
+                        <li><i class="fas fa-check"></i>Population Health Insights</li>
+                        <li><i class="fas fa-check"></i>Outcome Tracking</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI & Innovation Section -->
+    <section id="innovation" class="section ai-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">The Future of <span class="highlight">Claims Management</span></h2>
+                <p class="section-subtitle">
+                    Leveraging cutting-edge artificial intelligence and machine learning to transform how claims are processed, analyzed, and managed. Our AI-powered platform delivers unprecedented efficiency, accuracy, and insights.
+                </p>
+            </div>
+            <div class="ai-features">
+                <div class="ai-feature fade-in">
+                    <i class="fas fa-brain"></i>
+                    <h4>AI-Powered Document Intake</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">
+                        Intelligent document processing with OCR, data extraction, and automatic classification for faster claims processing.
+                    </p>
+                </div>
+                <div class="ai-feature fade-in">
+                    <i class="fas fa-route"></i>
+                    <h4>Intelligent Claim Routing</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">
+                        Machine learning algorithms automatically route claims to the right adjusters based on complexity, expertise, and workload.
+                    </p>
+                </div>
+                <div class="ai-feature fade-in">
+                    <i class="fas fa-chart-network"></i>
+                    <h4>Predictive Analytics</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">
+                        Advanced predictive models identify high-risk claims early, enabling proactive intervention and cost reduction.
+                    </p>
+                </div>
+                <div class="ai-feature fade-in">
+                    <i class="fas fa-shield-check"></i>
+                    <h4>Automated Compliance</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">
+                        AI-driven compliance monitoring ensures adherence to regulations and automatically flags potential issues.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Differentiators -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Why Choose PBM Corp</h2>
+                <p class="section-subtitle">
+                    Discover what sets us apart from the competition and why industry leaders trust us with their most critical claims operations.
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-blue);">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">
+                        <i class="fas fa-star" style="margin-right: 0.5rem;"></i>
+                        Industry's Only RTW + DODM Standards
+                    </h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        The ONLY platform with built-in Return to Work (RTW) and DODM Standards, ensuring complete compliance and superior outcomes for workers' compensation claims.
+                    </p>
+                </div>
+                <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-teal);">
+                    <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">
+                        <i class="fas fa-sync" style="margin-right: 0.5rem;"></i>
+                        End-to-End Claims Lifecycle
+                    </h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Complete claims management from first notice of injury through final settlement, with real-time connectivity and seamless data flow between all stakeholders.
+                    </p>
+                </div>
+                <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-gold);">
+                    <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">
+                        <i class="fas fa-handshake" style="margin-right: 0.5rem;"></i>
+                        Proven Track Record
+                    </h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        27+ years of continuous innovation, $5+ billion in processed claims, and the trust of 38,000+ organizations nationwide demonstrate our unwavering commitment to excellence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Served -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Industries We Serve</h2>
+                <p class="section-subtitle">
+                    Our comprehensive platform serves diverse industry verticals with specialized solutions tailored to unique regulatory and operational requirements.
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-hard-hat" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4>Workers' Compensation</h4>
+                </div>
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-home" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h4>Property & Casualty</h4>
+                </div>
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                    <h4>Group Health</h4>
+                </div>
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-landmark" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4>Government/State Fund</h4>
+                </div>
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h4>Self-Insured Employers</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats/Impact Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Our Impact by the Numbers</h2>
+                <p class="section-subtitle">
+                    Decades of proven results, billions in payments processed, and thousands of organizations served – our success is measured by your success.
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="27">0</span>
+                    <span class="counter-label">Years in Business</span>
+                </div>
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="5" data-suffix="B+">0</span>
+                    <span class="counter-label">Claims Value Processed</span>
+                </div>
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="38000" data-suffix="+" data-format="thousands">0</span>
+                    <span class="counter-label">Organizations Served</span>
+                </div>
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="98000" data-suffix="+" data-format="thousands">0</span>
+                    <span class="counter-label">VEBA Members Supported</span>
+                </div>
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="99" data-suffix="%">0</span>
+                    <span class="counter-label">Client Satisfaction</span>
+                </div>
+                <div class="stat-counter fade-in">
+                    <span class="counter-number" data-target="24">0</span>
+                    <span class="counter-label">Hours Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">
+                    Don't just take our word for it. Hear from industry leaders who trust PBM Corp with their most critical operations.
+                </p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">
+                        "We are very pleased with all aspects of Claims Advantage™ - they provide excellent service, and a great tool that has allowed us to grow our business considerably and lower our cost. Mature software that really works."
+                    </p>
+                    <div class="testimonial-author">Karen Agnich</div>
+                    <div class="testimonial-company">COO, AdvoCare/BowTie Medical</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">
+                        "Claims Advantage™ is far superior to our previous software in its capacity to quickly and efficiently process case management information and transmit data to the Ohio Bureau of Workers Compensation."
+                    </p>
+                    <div class="testimonial-author">AdvoCare Team</div>
+                    <div class="testimonial-company">AdvoCare</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">
+                        "Claims Advantage™ is an easily learned system. In most cases, new employees can be trained in one day. System support is excellent."
+                    </p>
+                    <div class="testimonial-author">Richard DeStefano</div>
+                    <div class="testimonial-company">President, Premier Managed Care</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">
+                        "We are very pleased with our decision to move to Claims Advantage™ - they have provided excellent service and a great tool that has allowed us to grow our business considerably."
+                    </p>
+                    <div class="testimonial-author">David E. Howard</div>
+                    <div class="testimonial-company">VP Claims, Eagle Claims Management</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Strategic Partnerships</h2>
+                <p class="section-subtitle">
+                    Our strategic alliances with industry leaders ensure you receive best-in-class technology and support.
+                </p>
+            </div>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap; margin-top: 3rem;">
+                <div class="glass" style="padding: 3rem; text-align: center; min-width: 250px;">
+                    <i class="fab fa-aws" style="font-size: 3rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">IBM Business Partner</h4>
+                    <p style="color: var(--text-secondary);">Leveraging IBM's enterprise-grade technology and innovation for unmatched reliability and performance.</p>
+                </div>
+                <div class="glass" style="padding: 3rem; text-align: center; min-width: 250px;">
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">Partner Program</h4>
+                    <p style="color: var(--text-secondary);">Join our growing network of certified partners and expand your service offerings with proven technology.</p>
+                    <a href="#contact" class="cta-button" style="margin-top: 1rem;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/CTA Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Ready to Transform Your Claims Operations?</h2>
+                <p class="section-subtitle">
+                    Join thousands of organizations that trust PBM Corp for their most critical claims management needs. Let's discuss how our AI-powered platform can revolutionize your operations.
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem;">
+                <div class="contact-form fade-in">
+                    <h3 style="margin-bottom: 2rem; color: var(--text-primary);">Request a Demo</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="your.email@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company</label>
+                            <input type="text" class="form-input" placeholder="Your Company" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="(555) 123-4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">How can we help?</label>
+                            <textarea class="form-textarea" placeholder="Tell us about your current challenges and goals..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            Request Demo
+                        </button>
+                    </form>
+                </div>
+                <div class="fade-in" style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div class="glass" style="padding: 2rem;">
+                        <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">
+                            <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                            Call Us
+                        </h4>
+                        <p style="color: var(--text-primary); font-size: 1.2rem; font-weight: 600;">216.283.7999</p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Speak directly with our solutions experts</p>
+                    </div>
+                    <div class="glass" style="padding: 2rem;">
+                        <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">
+                            <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>
+                            Email Us
+                        </h4>
+                        <p style="color: var(--text-primary); font-size: 1.2rem; font-weight: 600;">sales@pbmcorp.com</p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Get detailed information and proposals</p>
+                    </div>
+                    <div class="glass" style="padding: 2rem;">
+                        <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">
+                            <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>
+                            Visit Us
+                        </h4>
+                        <p style="color: var(--text-primary); font-weight: 600;">Cleveland, Ohio</p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Serving organizations nationwide since 1998</p>
+                    </div>
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 204, 0.1) 100%); border-radius: 15px; border: 1px solid var(--accent-blue);">
+                        <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">Why Wait?</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Join the 38,000+ organizations that trust PBM Corp. Schedule your demo today and see the difference 27 years of innovation makes.</p>
+                        <a href="tel:2162837999" class="cta-button">
+                            <i class="fas fa-phone"></i>
+                            Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PBM Corp</h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                        Leading the industry in claims management innovation for over 27 years. Trusted by 38,000+ organizations nationwide.
+                    </p>
+                    <div style="color: var(--text-muted);">
+                        <p><i class="fas fa-phone" style="margin-right: 0.5rem; color: var(--accent-blue);"></i>216.283.7999</p>
+                        <p><i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--accent-blue);"></i>sales@pbmcorp.com</p>
+                        <p><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem; color: var(--accent-blue);"></i>Cleveland, Ohio</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#solutions">Claims Advantage™</a></li>
+                        <li><a href="#solutions">My E-Docs™</a></li>
+                        <li><a href="#solutions">PBM Advantage™</a></li>
+                        <li><a href="#solutions">QuickPayNET®</a></li>
+                        <li><a href="#solutions">StayFit Plan™</a></li>
+                        <li><a href="#solutions">Advanced Health Assessment™</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Industries</h4>
+                    <ul>
+                        <li><a href="#solutions">Workers' Compensation</a></li>
+                        <li><a href="#solutions">Property & Casualty</a></li>
+                        <li><a href="#solutions">Group Health</a></li>
+                        <li><a href="#solutions">Government/State Fund</a></li>
+                        <li><a href="#solutions">Self-Insured Employers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#innovation">Innovation</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#contact">Request Demo</a></li>
+                        <li><a href="#contact">Partner Program</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PBM Corp. All rights reserved. | SEEING IS BELIEVING™ | IBM Business Partner | Established 1998 | Cleveland, Ohio</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    const format = counter.getAttribute('data-format');
+                    let current = 0;
+                    const increment = target / 100;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        
+                        let displayValue;
+                        if (format === 'thousands' && target >= 1000) {
+                            displayValue = (current / 1000).toFixed(1) + 'K';
+                        } else {
+                            displayValue = Math.floor(current).toString();
+                        }
+                        
+                        counter.textContent = displayValue + suffix;
+                    }, 20);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.counter-number').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Product card hover effects
+        document.querySelectorAll('.product-card, .glass, .stat-counter').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would normally send the data to your backend
+            console.log('Form submitted:', data);
+            
+            // Show success message
+            alert('Thank you for your interest! We will contact you within 24 hours to schedule your personalized demo.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add particle effects to hero background
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = '2px';
+            particle.style.height = '2px';
+            particle.style.background = 'var(--accent-blue)';
+            particle.style.borderRadius = '50%';
+            particle.style.opacity = '0.3';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '100%';
+            particle.style.pointerEvents = 'none';
+            particle.style.animation = `floatUp ${3 + Math.random() * 2}s linear`;
+            
+            document.querySelector('.hero').appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 5000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Add CSS animation for particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                from {
+                    transform: translateY(0);
+                    opacity: 0.3;
+                }
+                to {
+                    transform: translateY(-100vh);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize animations on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach((el, index) => {
+                setTimeout(() => {
+                    if (el.getBoundingClientRect().top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
