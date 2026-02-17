@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 60" fill="none">
+  <defs>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#00ffcc"/>
+    </linearGradient>
+    <linearGradient id="iconGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#00ffcc"/>
+    </linearGradient>
+    <linearGradient id="textAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#00ffcc"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Icon: Interlocking pathways inspired by original MCO icon -->
+  <g transform="translate(4, 6)">
+    <!-- Background square with rounded corners -->
+    <rect x="0" y="0" width="48" height="48" rx="10" fill="rgba(0,212,255,0.08)" stroke="url(#iconGrad)" stroke-width="1.2"/>
+    
+    <!-- Primary crossing path (top-left to bottom-right) -->
+    <path d="M10 14 L24 28 L38 14" stroke="url(#iconGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M10 34 L24 20 L38 34" stroke="url(#iconGrad2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Center connecting node -->
+    <circle cx="24" cy="24" r="3" fill="url(#iconGrad)"/>
+    
+    <!-- Outer accent dots at endpoints -->
+    <circle cx="10" cy="14" r="2" fill="#00d4ff" opacity="0.6"/>
+    <circle cx="38" cy="14" r="2" fill="#00ffcc" opacity="0.6"/>
+    <circle cx="10" cy="34" r="2" fill="#00ffcc" opacity="0.6"/>
+    <circle cx="38" cy="34" r="2" fill="#00d4ff" opacity="0.6"/>
+  </g>
+  
+  <!-- MCO text - bold white -->
+  <text x="66" y="41" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="35" fill="#ffffff" letter-spacing="2">MCO</text>
+  
+  <!-- Advantage text - gradient accent -->
+  <text x="162" y="41" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="35" fill="url(#textAccent)" letter-spacing="0.5">Advantage</text>
+  
+  <!-- TM symbol -->
+  <text x="370" y="20" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="10" fill="#8a9ab0">™</text>
+</svg>
