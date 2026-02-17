@@ -306,35 +306,62 @@
             align-items: center;
         }
 
-        /* Hero Visual - Floating Cards */
+        /* Hero Visual - Static Grid */
         .hero-visual {
             position: relative;
             width: 100%;
-            max-width: 480px;
-            min-height: 420px;
+            max-width: 520px;
             margin: 0 auto;
         }
 
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .hero-grid-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1.25rem 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-grid-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+        }
+
+        .hero-grid-item i {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .hero-grid-item span {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* Legacy floating cards - hidden */
         .hero-visual-glow {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 280px; height: 280px;
-            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
+            display: none;
         }
 
         .hero-center-icon {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0.5;
+            display: none;
         }
 
         .hero-card {
+            display: none;
             position: absolute;
-            display: flex;
             align-items: center;
             gap: 12px;
             padding: 16px 20px;
@@ -345,20 +372,28 @@
         }
 
         .hero-card-1 {
-            top: 10px; left: 0;
+            top: 0; left: 0;
             animation-delay: 0s;
         }
         .hero-card-2 {
-            top: 110px; right: 0;
-            animation-delay: 1.5s;
+            top: 80px; right: 0;
+            animation-delay: 1s;
         }
         .hero-card-3 {
-            top: 220px; left: 10px;
-            animation-delay: 3s;
+            top: 160px; left: 10px;
+            animation-delay: 2s;
         }
         .hero-card-4 {
-            top: 330px; right: 10px;
-            animation-delay: 4.5s;
+            top: 240px; right: 10px;
+            animation-delay: 3s;
+        }
+        .hero-card-5 {
+            top: 320px; left: 0;
+            animation-delay: 4s;
+        }
+        .hero-card-6 {
+            top: 400px; right: 0;
+            animation-delay: 5s;
         }
 
         @keyframes cardFloat {
@@ -398,9 +433,9 @@
 
         .hero-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 2rem;
-            max-width: 600px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 700px;
         }
 
         .stat-item {
@@ -868,26 +903,25 @@
             }
 
             .hero-visual {
-                min-height: 380px;
                 max-width: 100%;
             }
 
-            .hero-card {
-                min-width: 200px;
-                padding: 12px 14px;
+            .hero-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .hero-grid-item {
+                padding: 1rem;
+            }
+
+            .hero-grid-item i {
+                font-size: 1.25rem;
+            }
+
+            .hero-grid-item span {
                 font-size: 0.85rem;
             }
-
-            .hero-card i {
-                font-size: 1.2rem !important;
-            }
-
-            .hero-card-1 { top: 0; left: 0; right: auto; }
-            .hero-card-2 { top: 90px; right: 0; left: auto; }
-            .hero-card-3 { top: 180px; left: 0; right: auto; }
-            .hero-card-4 { top: 270px; right: 0; left: auto; }
-
-            .hero-center-icon { display: none; }
 
             .hero-title {
                 font-size: clamp(1.7rem, 7vw, 2.4rem);
@@ -1072,52 +1106,31 @@
             </div>
             <div class="hero-right fade-in">
                 <div class="hero-visual">
-                    <div class="hero-visual-glow"></div>
-                    <div class="hero-card hero-card-1 glass-subtle">
-                        <i class="fas fa-shield-alt" style="color:var(--accent-blue);font-size:1.5rem;"></i>
-                        <div>
-                            <div style="font-weight:700;font-size:0.95rem;">End-to-End Claims</div>
-                            <div style="color:var(--text-muted);font-size:0.8rem;">FROI → Payment → RTW</div>
+                    <div class="hero-grid">
+                        <div class="hero-grid-item">
+                            <i class="fas fa-heartbeat" style="color:var(--accent-blue);"></i>
+                            <span>Group Health</span>
                         </div>
-                    </div>
-                    <div class="hero-card hero-card-2 glass-subtle">
-                        <i class="fas fa-file-invoice-dollar" style="color:var(--accent-teal);font-size:1.5rem;"></i>
-                        <div>
-                            <div style="font-weight:700;font-size:0.95rem;">$5B+ Processed</div>
-                            <div style="color:var(--text-muted);font-size:0.8rem;">Millions of claims handled</div>
+                        <div class="hero-grid-item">
+                            <i class="fas fa-store" style="color:var(--accent-teal);"></i>
+                            <span>Marketplace Health Plans</span>
                         </div>
-                    </div>
-                    <div class="hero-card hero-card-3 glass-subtle">
-                        <i class="fas fa-check-double" style="color:var(--accent-gold);font-size:1.5rem;"></i>
-                        <div>
-                            <div style="font-weight:700;font-size:0.95rem;">RTW + DODM Standards</div>
-                            <div style="color:var(--text-muted);font-size:0.8rem;">Only platform with both built in</div>
+                        <div class="hero-grid-item">
+                            <i class="fas fa-building" style="color:var(--accent-gold);"></i>
+                            <span>Self-Insured Groups</span>
                         </div>
-                    </div>
-                    <div class="hero-card hero-card-4 glass-subtle">
-                        <i class="fas fa-users" style="color:var(--accent-blue);font-size:1.5rem;"></i>
-                        <div>
-                            <div style="font-weight:700;font-size:0.95rem;">98K+ VEBA Members</div>
-                            <div style="color:var(--text-muted);font-size:0.8rem;">Largest in the U.S. for 10+ years</div>
+                        <div class="hero-grid-item">
+                            <i class="fas fa-hard-hat" style="color:var(--accent-blue);"></i>
+                            <span>Workers Compensation</span>
                         </div>
-                    </div>
-                    <!-- Large shield icon in center -->
-                    <div class="hero-center-icon">
-                        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
-                            <defs>
-                                <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff" stop-opacity="0.2"/><stop offset="100%" stop-color="#00ffcc" stop-opacity="0.2"/></linearGradient>
-                                <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#00ffcc"/></linearGradient>
-                            </defs>
-                            <path d="M30 4 L52 14 L52 32 C52 44 42 52 30 56 C18 52 8 44 8 32 L8 14 Z" fill="url(#hg1)" stroke="url(#hg2)" stroke-width="1.5"/>
-                            <rect x="20" y="20" width="22" height="18" rx="2" fill="url(#hg2)" opacity="0.3" transform="rotate(-3 31 29)"/>
-                            <rect x="19" y="18" width="22" height="18" rx="2" fill="url(#hg2)" opacity="0.5" transform="rotate(1 30 27)"/>
-                            <rect x="18" y="16" width="22" height="18" rx="2" fill="url(#hg2)" opacity="0.7"/>
-                            <line x1="22" y1="21" x2="36" y2="21" stroke="#0a0f1a" stroke-width="1.5" stroke-linecap="round"/>
-                            <line x1="22" y1="25" x2="33" y2="25" stroke="#0a0f1a" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-                            <line x1="22" y1="29" x2="30" y2="29" stroke="#0a0f1a" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-                            <circle cx="38" cy="38" r="7" fill="url(#hg2)"/>
-                            <polyline points="34,38 37,41 42,35" fill="none" stroke="#0a0f1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                        <div class="hero-grid-item">
+                            <i class="fas fa-hands-helping" style="color:var(--accent-teal);"></i>
+                            <span>Health Share Software</span>
+                        </div>
+                        <div class="hero-grid-item">
+                            <i class="fas fa-robot" style="color:var(--accent-gold);"></i>
+                            <span>AI Integration</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1160,9 +1173,9 @@
                     <p style="color: var(--text-secondary);">27+ years of proven industry leadership in claims management and healthcare administration technology.</p>
                 </div>
                 <div class="glass-subtle" style="padding: 2rem; text-align: center;">
-                    <i class="fas fa-globe-americas" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
-                    <h4 style="margin-bottom: 1rem;">Nationwide Scale</h4>
-                    <p style="color: var(--text-secondary);">Supporting one of the largest VEBA accounts in the US with 98,000+ members for over 10 years.</p>
+                    <i class="fas fa-robot" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 1rem;">AI Integration</h4>
+                    <p style="color: var(--text-secondary);">AI phone integration for customer service and AI document intelligence.</p>
                 </div>
                 <div class="glass-subtle" style="padding: 2rem; text-align: center;">
                     <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
@@ -1222,23 +1235,22 @@
                     <a href="my-e-docs.html" class="cta-button">Learn More</a>
                 </div>
 
-                <!-- MCO Advantage -->
+                <!-- Claims Advantage for Group Health -->
                 <div class="product-card fade-in">
                     <div class="product-icon">
-                        <i class="fas fa-user-md"></i>
+                        <i class="fas fa-heartbeat"></i>
                     </div>
-                    <h3 class="product-title">MCO Advantage™</h3>
+                    <h3 class="product-title">Claims Advantage™ for Group Health</h3>
                     <p class="product-description">
-                        Complete online medical billing solution for physicians with paperless workflow from appointment scheduling to medical reporting.
+                        Comprehensive group health claims administration platform built on 27+ years of claims management expertise. Seamlessly manage benefits for self-insured groups and health plans.
                     </p>
                     <ul class="product-features">
-                        <li><i class="fas fa-check"></i>Paperless Workflow</li>
-                        <li><i class="fas fa-check"></i>Appointment Scheduling</li>
-                        <li><i class="fas fa-check"></i>Medical Reporting</li>
-                        <li><i class="fas fa-check"></i>Revenue Cycle Management</li>
-                        <li><i class="fas fa-check"></i>Practice Analytics</li>
+                        <li><i class="fas fa-check"></i>Group Health Processing</li>
+                        <li><i class="fas fa-check"></i>Marketplace Health Plans Processing</li>
+                        <li><i class="fas fa-check"></i>Secure Cloud Storage</li>
+                        <li><i class="fas fa-check"></i>EDI</li>
                     </ul>
-                    <a href="pbm-advantage.html" class="cta-button">Learn More</a>
+                    <a href="#contact" class="cta-button">Learn More</a>
                 </div>
 
                 <!-- QuickPayNET -->
@@ -1355,12 +1367,14 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
                 <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-blue);">
                     <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">
-                        <i class="fas fa-star" style="margin-right: 0.5rem;"></i>
-                        Industry's Only RTW + DODM Standards
+                        <i class="fas fa-hands-helping" style="margin-right: 0.5rem;"></i>
+                        Health Sharing Software
                     </h4>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        The ONLY platform with built-in Return to Work (RTW) and DODM Standards, ensuring complete compliance and superior outcomes for workers' compensation claims.
-                    </p>
+                    <ul style="color: var(--text-secondary); line-height: 2; list-style: none; padding: 0; margin: 0;">
+                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Sharebox Processing</li>
+                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Marketplace Health Plans</li>
+                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Integration with CMS</li>
+                    </ul>
                 </div>
                 <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-teal);">
                     <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">
@@ -1399,20 +1413,16 @@
                     <h4>Workers' Compensation</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-home" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
-                    <h4>Property & Casualty</h4>
-                </div>
-                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
                     <h4>Group Health</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-landmark" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
-                    <h4>Government/State Fund</h4>
+                    <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                    <h4>Self-Insured Groups</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
-                    <h4>Self-Insured Employers</h4>
+                    <i class="fas fa-hands-helping" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4>Health Share Software</h4>
                 </div>
             </div>
         </div>
@@ -1522,7 +1532,7 @@
                     </div>
                     <h4 style="font-size:1.1rem;margin-bottom:0.3rem;">John J. Guiher, CPA, MBA</h4>
                     <p style="color:var(--accent-teal);font-weight:600;font-size:0.85rem;margin-bottom:1rem;">Senior Vice President & CTO</p>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">Oversees the development and implementation of all MCO Advantage software applications. Brings 20+ years of software development and consulting experience, including five years with Ernst & Young's Consulting Services Group.</p>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">Cofounded MCO Advantage LTD. Brings 20+ years of software development and consulting experience, including five years with Ernst & Young's Consulting Services Group.</p>
                 </div>
                 <div class="glass fade-in" style="padding:2rem;text-align:center;">
                     <div style="width:70px;height:70px;border-radius:50%;background:var(--glass-bg);border:2px solid var(--accent-blue);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;">
@@ -1573,26 +1583,28 @@
             <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem;">
                 <div class="contact-form fade-in">
                     <h3 style="margin-bottom: 2rem; color: var(--text-primary);">Request a Demo</h3>
-                    <form>
+                    <form action="https://formspree.io/f/sales@pbmcorp.com" method="POST">
+                        <input type="hidden" name="_subject" value="MCO Advantage Demo Request">
+                        <input type="hidden" name="_next" value="https://pbmcorp-preview.surge.sh/?submitted=true">
                         <div class="form-group">
                             <label class="form-label">Full Name</label>
-                            <input type="text" class="form-input" placeholder="Your Name" required>
+                            <input type="text" name="name" class="form-input" placeholder="Your Name" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Email Address</label>
-                            <input type="email" class="form-input" placeholder="your.email@company.com" required>
+                            <input type="email" name="email" class="form-input" placeholder="your.email@company.com" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Company</label>
-                            <input type="text" class="form-input" placeholder="Your Company" required>
+                            <input type="text" name="company" class="form-input" placeholder="Your Company" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Phone Number</label>
-                            <input type="tel" class="form-input" placeholder="(555) 123-4567" required>
+                            <input type="tel" name="phone" class="form-input" placeholder="(555) 123-4567" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">How can we help?</label>
-                            <textarea class="form-textarea" placeholder="Tell us about your current challenges and goals..."></textarea>
+                            <textarea name="message" class="form-textarea" placeholder="Tell us about your current challenges and goals..."></textarea>
                         </div>
                         <button type="submit" class="cta-button" style="width: 100%;">
                             <i class="fas fa-paper-plane"></i>
@@ -1622,8 +1634,12 @@
                             <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>
                             Visit Us
                         </h4>
-                        <p style="color: var(--text-primary); font-weight: 600;">Cleveland, Ohio</p>
-                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Serving organizations nationwide since 1998</p>
+                        <img src="office-building.jpg" alt="Tower East Office Building" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+                        <p style="color: var(--text-primary); font-weight: 600;">Tower East</p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">20600 Chagrin Blvd, Shaker Heights, OH 44122</p>
+                        <div style="margin-top: 1rem; border-radius: 10px; overflow: hidden;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2989.863863832242!2d-81.53650924896031!3d41.46386789911137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8830fd46d2d75d61%3A0x5e2dbdea2b235c6b!2sTower+East%2C+20600+Chagrin+Blvd%2C+Shaker+Heights%2C+OH+44122!5e0!3m2!1sen!2sus!4v1556421545493!5m2!1sen!2sus" width="100%" height="200" frameborder="0" style="border:0; border-radius: 10px;" allowfullscreen></iframe>
+                        </div>
                     </div>
                     <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 204, 0.1) 100%); border-radius: 15px; border: 1px solid var(--accent-blue);">
                         <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">Why Wait?</h4>
