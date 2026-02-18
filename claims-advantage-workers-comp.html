@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Advantage™ for Workers Comp | MCO Advantage</title>
+    <meta name="description" content="Our flagship comprehensive workers' compensation and claims management platform — trusted by employers, TPAs, and MCOs nationwide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0a0f1a;
+            --secondary-dark: #1a2332;
+            --accent-blue: #00d4ff;
+            --accent-teal: #00ffcc;
+            --accent-gold: #ffd700;
+            --text-primary: #ffffff;
+            --text-secondary: #b3c7d9;
+            --text-muted: #8a9ab0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-accent: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-teal) 100%);
+            --gradient-hero: linear-gradient(135deg, #0a0f1a 0%, #1a2332 30%, #2a3443 60%, #1a2f4a 100%);
+            --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-glass);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-text { font-size: 1.4rem; font-weight: 800; background: var(--gradient-accent); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-menu { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--accent-blue); }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown > .nav-link { display: flex; align-items: center; gap: 4px; }
+        .nav-dropdown > .nav-link i { font-size: 0.65rem; transition: transform 0.3s ease; }
+        .nav-dropdown:hover > .nav-link i { transform: rotate(180deg); }
+        .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); min-width: 280px; background: rgba(15, 20, 35, 0.95); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 8px; margin-top: 12px; opacity: 0; visibility: hidden; transition: all 0.25s ease; box-shadow: 0 16px 48px rgba(0,0,0,0.4); z-index: 1001; }
+        .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .dropdown-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 14px; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 8px; transition: all 0.2s ease; }
+        .dropdown-menu a:hover { background: rgba(255,255,255,0.06); color: var(--accent-blue); }
+        .dropdown-menu a i { width: 20px; text-align: center; color: var(--accent-blue); font-size: 0.85rem; }
+        .dropdown-divider { height: 1px; background: var(--glass-border); margin: 4px 8px; }
+
+        .cta-button { background: var(--gradient-accent); color: var(--primary-dark); padding: 0.75rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+        .cta-button-outline { background: transparent; color: var(--accent-blue); border: 2px solid var(--accent-blue); }
+        .cta-button-outline:hover { background: var(--accent-blue); color: var(--primary-dark); }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-hero);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 200px 0 120px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="0.5" fill="%2300d4ff" opacity="0.1"><animate attributeName="r" values="0.5;2;0.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="0.8" fill="%2300ffcc" opacity="0.1"><animate attributeName="r" values="0.8;2.5;0.8" dur="4s" repeatCount="indefinite"/></circle><circle cx="40" cy="70" r="0.6" fill="%23ffd700" opacity="0.1"><animate attributeName="r" values="0.6;2.2;0.6" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 2;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+        .highlight { background: var(--gradient-accent); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .hero-cta { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; justify-content: center; }
+
+        /* Sections */
+        .section { padding: 6rem 0; }
+        .section-alt { background: linear-gradient(180deg, rgba(26, 35, 50, 0.3) 0%, rgba(26, 35, 50, 0.1) 100%); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card { background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); box-shadow: var(--shadow-glow); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--primary-dark); }
+        .feature-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+        .feature-description { color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; }
+        .feature-list { list-style: none; }
+        .feature-list li { color: var(--text-muted); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .feature-list i { color: var(--accent-teal); font-size: 0.8rem; }
+
+        /* Benefits */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .benefit-item { text-align: center; padding: 2rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px; transition: transform 0.3s ease; }
+        .benefit-item:hover { transform: translateY(-5px); }
+        .benefit-item i { font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem; display: block; }
+
+        /* Footer */
+        footer { background: linear-gradient(180deg, var(--primary-dark) 0%, #0a0f1a 100%); border-top: 1px solid var(--glass-border); padding: 4rem 0 2rem; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h4 { color: var(--text-primary); margin-bottom: 1rem; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section ul li a { color: var(--text-muted); text-decoration: none; }
+        .footer-section ul li a:hover { color: var(--accent-blue); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero { padding: 140px 0 80px; }
+            .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .section { padding: 4rem 0; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo-mco.svg" style="height:40px; width:auto;">
+                <span class="logo-text">MCO Advantage</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-dropdown">
+                    <a href="index.html#solutions" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="claims-advantage-group-health.html"><i class="fas fa-users"></i> Claims Advantage™ for Group Health</a>
+                        <a href="claims-advantage-workers-comp.html"><i class="fas fa-shield-alt"></i> Claims Advantage™ for Workers Comp</a>
+                        <a href="my-e-docs.html"><i class="fas fa-file-alt"></i> My E-Docs™</a>
+                        <a href="quickpaynet.html"><i class="fas fa-credit-card"></i> QuickPayNET®</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="stayfit.html"><i class="fas fa-heart"></i> StayFit Plan™</a>
+                        <a href="aha.html"><i class="fas fa-chart-line"></i> Advanced Health Assessment™</a>
+                    </div>
+                </li>
+                <li><a href="index.html#innovation" class="nav-link">Innovation</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#leadership" class="nav-link">Leadership</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="index.html#contact" class="cta-button">Request Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="highlight">Claims Advantage™</span><br>
+                for Workers Compensation
+            </h1>
+            <p class="hero-subtitle">
+                Our flagship comprehensive workers' compensation and claims management platform — trusted by employers, TPAs, and MCOs nationwide for over 27 years with 99.999% uptime.
+            </p>
+            <div class="hero-cta">
+                <a href="index.html#contact" class="cta-button">
+                    <i class="fas fa-rocket"></i>
+                    Request Demo
+                </a>
+                <a href="#features" class="cta-button cta-button-outline">
+                    <i class="fas fa-eye"></i>
+                    See Features
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Complete Workers' Comp Solution</h2>
+                <p class="section-subtitle">
+                    End-to-end claims management from first notice of injury through final settlement, with real-time connectivity and seamless data flow.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-medical"></i></div>
+                    <h3 class="feature-title">FROI/SROI & EDI Processing</h3>
+                    <p class="feature-description">Complete electronic reporting and data interchange for workers' compensation claims across all 50 states.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>First Report of Injury (FROI)</li>
+                        <li><i class="fas fa-check"></i>Subsequent Reports (SROI)</li>
+                        <li><i class="fas fa-check"></i>State-specific EDI Formats</li>
+                        <li><i class="fas fa-check"></i>Real-time Submissions</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-receipt"></i></div>
+                    <h3 class="feature-title">Electronic Billing & Repricing</h3>
+                    <p class="feature-description">Automated bill review and repricing with 30+ PPO networks loaded for maximum cost savings.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>30+ PPO Networks</li>
+                        <li><i class="fas fa-check"></i>Automated Fee Schedules</li>
+                        <li><i class="fas fa-check"></i>Line-item Review</li>
+                        <li><i class="fas fa-check"></i>Duplicate Detection</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-university"></i></div>
+                    <h3 class="feature-title">ACH Payments & Banking</h3>
+                    <p class="feature-description">Integrated electronic banking with ACH payments, check printing, and complete financial management.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>ACH Direct Deposits</li>
+                        <li><i class="fas fa-check"></i>Check Writing & Printing</li>
+                        <li><i class="fas fa-check"></i>Payment Authorizations</li>
+                        <li><i class="fas fa-check"></i>Bank Reconciliation</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3 class="feature-title">UR/MCM & Case Management</h3>
+                    <p class="feature-description">URAC-accredited utilization review and managed care with integrated case management workflows.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>Utilization Review</li>
+                        <li><i class="fas fa-check"></i>URAC Accredited</li>
+                        <li><i class="fas fa-check"></i>Return to Work Programs</li>
+                        <li><i class="fas fa-check"></i>Medical Case Management</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-image"></i></div>
+                    <h3 class="feature-title">Document Imaging</h3>
+                    <p class="feature-description">Integrated document management with My E-Docs™ for complete paperless claims processing.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>Remote Scanning</li>
+                        <li><i class="fas fa-check"></i>OCR & Indexing</li>
+                        <li><i class="fas fa-check"></i>Automatic Workflow</li>
+                        <li><i class="fas fa-check"></i>24/7 Access</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3 class="feature-title">AI-Powered Analytics</h3>
+                    <p class="feature-description">Advanced analytics and reporting with predictive modeling for proactive claims management.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i>Predictive Analytics</li>
+                        <li><i class="fas fa-check"></i>Risk Scoring</li>
+                        <li><i class="fas fa-check"></i>Custom Reporting</li>
+                        <li><i class="fas fa-check"></i>Real-time Dashboards</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Claims Advantage™</h2>
+                <p class="section-subtitle">
+                    The industry's most trusted workers' compensation platform.
+                </p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>99.999% Uptime</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">18+ years of continuous web-based operations with industry-leading reliability.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>50 State Coverage</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Complete workers' compensation processing for all 50 states with state-specific compliance.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-handshake"></i>
+                    <h4>IBM Business Partner</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Enterprise-grade technology backed by IBM partnership and infrastructure.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-award"></i>
+                    <h4>URAC Accredited</h4>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Industry-recognized accreditation for utilization review and case management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title">Ready to Transform Your Claims Operations?</h2>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                    Join employers, TPAs, and MCOs nationwide who trust Claims Advantage™ for their workers' compensation claims management.
+                </p>
+                <a href="index.html#contact" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    <i class="fas fa-calendar-check"></i>
+                    Schedule Your Demo Today
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#leadership">Leadership</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="claims-advantage-group-health.html">Claims Advantage™ for Group Health</a></li>
+                        <li><a href="claims-advantage-workers-comp.html">Claims Advantage™ for Workers Comp</a></li>
+                        <li><a href="my-e-docs.html">My E-Docs™</a></li>
+                        <li><a href="quickpaynet.html">QuickPayNET®</a></li>
+                        <li><a href="stayfit.html">StayFit Plan™</a></li>
+                        <li><a href="aha.html">Advanced Health Assessment™</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>216.283.7999</li>
+                        <li>sales@pbmcorp.com</li>
+                        <li>Cleveland, Ohio</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MCO Advantage. All rights reserved. | SEEING IS BELIEVING™</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

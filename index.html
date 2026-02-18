@@ -34,12 +34,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--primary-dark);
             color: var(--text-primary);
             overflow-x: hidden;
             scroll-behavior: smooth;
+            max-width: 100vw;
+        }
+
+        section, .container, .hero-content, footer {
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         /* Glass Morphism Components */
@@ -306,62 +316,35 @@
             align-items: center;
         }
 
-        /* Hero Visual - Static Grid */
+        /* Hero Visual - Floating Cards */
         .hero-visual {
             position: relative;
             width: 100%;
-            max-width: 520px;
+            max-width: 480px;
+            min-height: 500px;
             margin: 0 auto;
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        .hero-grid-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 1.25rem 1.5rem;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .hero-grid-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
-        }
-
-        .hero-grid-item i {
-            font-size: 1.5rem;
-            width: 40px;
-            text-align: center;
-        }
-
-        .hero-grid-item span {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-primary);
-        }
-
-        /* Legacy floating cards - hidden */
         .hero-visual-glow {
-            display: none;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .hero-center-icon {
-            display: none;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
         }
 
         .hero-card {
-            display: none;
             position: absolute;
+            display: flex;
             align-items: center;
             gap: 12px;
             padding: 16px 20px;
@@ -647,8 +630,8 @@
         /* Testimonials */
         .testimonials-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
             margin-top: 2rem;
         }
 
@@ -860,6 +843,12 @@
 
         /* Mobile Responsive */
         @media (max-width: 768px) {
+            /* Prevent horizontal scroll */
+            html, body {
+                overflow-x: hidden !important;
+                max-width: 100vw !important;
+            }
+
             .nav-menu {
                 display: none;
             }
@@ -869,69 +858,76 @@
             }
 
             .logo-icon {
-                width: 32px;
-                height: 32px;
-            }
-
-            .logo-text {
-                font-size: 1.3rem;
-            }
-
-            .logo-text {
-                font-size: 1.6rem;
-            }
-
-            .logo-icon {
                 width: 30px;
                 height: 30px;
             }
 
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
             .hero {
-                padding-top: 80px;
+                padding-top: 100px;
                 min-height: auto;
                 padding-bottom: 3rem;
+                overflow: hidden;
             }
 
             .hero-content {
                 grid-template-columns: 1fr;
                 gap: 2rem;
                 padding: 0 1rem;
+                max-width: 100%;
+            }
+
+            .hero-left {
+                text-align: center;
             }
 
             .hero-right {
                 order: 1;
+                overflow: hidden;
             }
 
             .hero-visual {
+                min-height: 420px;
                 max-width: 100%;
+                overflow: hidden;
             }
 
-            .hero-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
+            .hero-card {
+                min-width: 45%;
+                max-width: 48%;
+                padding: 10px 12px;
+                font-size: 0.8rem;
             }
 
-            .hero-grid-item {
-                padding: 1rem;
+            .hero-card i {
+                font-size: 1rem !important;
             }
 
-            .hero-grid-item i {
-                font-size: 1.25rem;
-            }
+            .hero-card-1 { top: 0; left: 2%; right: auto; }
+            .hero-card-2 { top: 70px; right: 2%; left: auto; }
+            .hero-card-3 { top: 140px; left: 2%; right: auto; }
+            .hero-card-4 { top: 210px; right: 2%; left: auto; }
+            .hero-card-5 { top: 280px; left: 2%; right: auto; }
+            .hero-card-6 { top: 350px; right: 2%; left: auto; }
 
-            .hero-grid-item span {
-                font-size: 0.85rem;
-            }
+            .hero-center-icon { display: none; }
 
             .hero-title {
-                font-size: clamp(1.7rem, 7vw, 2.4rem);
+                font-size: clamp(2rem, 9vw, 2.8rem);
                 line-height: 1.1;
                 letter-spacing: -0.03em;
+                font-weight: 800;
             }
 
             .hero-subtitle {
-                font-size: 0.95rem;
-                line-height: 1.5;
+                font-size: 1rem;
+                line-height: 1.6;
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .hero-cta {
@@ -942,6 +938,8 @@
             .hero-stats {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 1rem;
+                max-width: 100%;
+                margin: 0 auto;
             }
 
             .section {
@@ -1000,6 +998,37 @@
                 grid-template-columns: 1fr;
                 text-align: center;
             }
+
+            /* Industries grid - 2 columns on mobile */
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+
+            .industries-grid .glass {
+                padding: 1rem !important;
+            }
+
+            .industries-grid h4 {
+                font-size: 0.85rem;
+            }
+
+            .industries-grid i {
+                font-size: 1.8rem !important;
+            }
+
+            /* Why Choose grids - single column */
+            .why-choose-grid,
+            .why-choose-grid-2 {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
+
+            /* Testimonials - single column on mobile */
+            .testimonials-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1008,8 +1037,14 @@
             }
 
             .hero-card {
-                min-width: 180px;
-                padding: 10px 12px;
+                min-width: 42%;
+                max-width: 46%;
+                padding: 8px 10px;
+                font-size: 0.75rem;
+            }
+
+            .hero-visual {
+                min-height: 380px;
             }
 
             .stats-grid {
@@ -1025,13 +1060,29 @@
                 font-size: 2rem;
             }
 
+            /* Extra overflow protection */
+            .product-card,
+            .testimonial,
+            .ai-feature {
+                max-width: 100%;
+                overflow: hidden;
+            }
+
             .counter-label {
                 font-size: 0.85rem;
             }
 
-            .testimonials-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
             .products-grid {
                 grid-template-columns: 1fr;
+            }
+
+            /* Industries grid - single column on very small screens */
+            .industries-grid {
+                grid-template-columns: 1fr !important;
             }
         }
     </style>
@@ -1042,18 +1093,19 @@
         <div class="nav-container">
             <a href="#" class="logo">
                 <img src="logo-mco.svg" class="logo-icon" style="height:40px; width:auto;">
+                <span class="logo-text">MCO Advantage</span>
             </a>
             <ul class="nav-menu">
                 <li class="nav-dropdown">
                     <a href="#solutions" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
                     <div class="dropdown-menu">
-                        <a href="claims-advantage.html"><i class="fas fa-gavel"></i> Claims Advantage™</a>
-                        <a href="my-e-docs.html"><i class="fas fa-file-image"></i> My E-Docs™</a>
-                        <a href="pbm-advantage.html"><i class="fas fa-hospital"></i> MCO Advantage™</a>
+                        <a href="claims-advantage-group-health.html"><i class="fas fa-users"></i> Claims Advantage™ for Group Health</a>
+                        <a href="claims-advantage-workers-comp.html"><i class="fas fa-shield-alt"></i> Claims Advantage™ for Workers Comp</a>
+                        <a href="my-e-docs.html"><i class="fas fa-file-alt"></i> My E-Docs™</a>
                         <a href="quickpaynet.html"><i class="fas fa-credit-card"></i> QuickPayNET®</a>
                         <div class="dropdown-divider"></div>
-                        <a href="stayfit.html"><i class="fas fa-heartbeat"></i> StayFit Plan™</a>
-                        <a href="aha.html"><i class="fas fa-clipboard-check"></i> Health Assessment™</a>
+                        <a href="stayfit.html"><i class="fas fa-heart"></i> StayFit Plan™</a>
+                        <a href="aha.html"><i class="fas fa-chart-line"></i> Advanced Health Assessment™</a>
                     </div>
                 </li>
                 <li><a href="#innovation" class="nav-link">Innovation</a></li>
@@ -1106,30 +1158,41 @@
             </div>
             <div class="hero-right fade-in">
                 <div class="hero-visual">
-                    <div class="hero-grid">
-                        <div class="hero-grid-item">
-                            <i class="fas fa-heartbeat" style="color:var(--accent-blue);"></i>
-                            <span>Group Health</span>
+                    <div class="hero-visual-glow"></div>
+                    <div class="hero-card hero-card-1 glass-subtle">
+                        <i class="fas fa-heartbeat" style="color:var(--accent-blue);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">Group Health</div>
                         </div>
-                        <div class="hero-grid-item">
-                            <i class="fas fa-store" style="color:var(--accent-teal);"></i>
-                            <span>Marketplace Health Plans</span>
+                    </div>
+                    <div class="hero-card hero-card-2 glass-subtle">
+                        <i class="fas fa-store" style="color:var(--accent-teal);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">Marketplace Health Plans</div>
                         </div>
-                        <div class="hero-grid-item">
-                            <i class="fas fa-building" style="color:var(--accent-gold);"></i>
-                            <span>Self-Insured Groups</span>
+                    </div>
+                    <div class="hero-card hero-card-3 glass-subtle">
+                        <i class="fas fa-building" style="color:var(--accent-gold);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">Self-Insured Groups</div>
                         </div>
-                        <div class="hero-grid-item">
-                            <i class="fas fa-hard-hat" style="color:var(--accent-blue);"></i>
-                            <span>Workers Compensation</span>
+                    </div>
+                    <div class="hero-card hero-card-4 glass-subtle">
+                        <i class="fas fa-hard-hat" style="color:var(--accent-blue);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">Workers Compensation</div>
                         </div>
-                        <div class="hero-grid-item">
-                            <i class="fas fa-hands-helping" style="color:var(--accent-teal);"></i>
-                            <span>Health Share Software</span>
+                    </div>
+                    <div class="hero-card hero-card-5 glass-subtle">
+                        <i class="fas fa-hands-helping" style="color:var(--accent-teal);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">Health Share Software</div>
                         </div>
-                        <div class="hero-grid-item">
-                            <i class="fas fa-robot" style="color:var(--accent-gold);"></i>
-                            <span>AI Integration</span>
+                    </div>
+                    <div class="hero-card hero-card-6 glass-subtle">
+                        <i class="fas fa-robot" style="color:var(--accent-gold);font-size:1.5rem;"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;">AI Integration</div>
                         </div>
                     </div>
                 </div>
@@ -1196,24 +1259,42 @@
                 </p>
             </div>
             <div class="products-grid">
-                <!-- Claims Advantage - Featured -->
+                <!-- Claims Advantage for Group Health -->
                 <div class="product-card featured fade-in">
+                    <div class="product-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="product-title">Claims Advantage™ for Group Health</h3>
+                    <p class="product-description">
+                        Comprehensive claims processing solution for group health plans with seamless marketplace integration and secure data handling.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i>Group Health Processing</li>
+                        <li><i class="fas fa-check"></i>Marketplace Health Plans Processing</li>
+                        <li><i class="fas fa-check"></i>Secure Cloud Storage</li>
+                        <li><i class="fas fa-check"></i>EDI</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Learn More</a>
+                </div>
+
+                <!-- Claims Advantage for Workers Comp -->
+                <div class="product-card fade-in">
                     <div class="product-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h3 class="product-title">Claims Advantage™</h3>
+                    <h3 class="product-title">Claims Advantage™ for Workers Comp</h3>
                     <p class="product-description">
-                        Our flagship comprehensive workers' compensation and claims management platform. The ONLY software with built-in Return to Work (RTW) and DODM Standards.
+                        Our flagship comprehensive workers' compensation and claims management platform — trusted by employers, TPAs, and MCOs nationwide.
                     </p>
                     <ul class="product-features">
                         <li><i class="fas fa-check"></i>FROI/SROI & EDI Processing</li>
                         <li><i class="fas fa-check"></i>Electronic Billing & Repricing</li>
                         <li><i class="fas fa-check"></i>ACH Payments & Authorizations</li>
                         <li><i class="fas fa-check"></i>UR/MCM & Legal Review</li>
-                        <li><i class="fas fa-check"></i>RTW & DODM Standards (Exclusive)</li>
                         <li><i class="fas fa-check"></i>Document Imaging & Management</li>
+                        <li><i class="fas fa-check"></i>AI-Powered Analytics</li>
                     </ul>
-                    <a href="claims-advantage.html" class="cta-button">Learn More</a>
+                    <a href="#contact" class="cta-button">Learn More</a>
                 </div>
 
                 <!-- My E-Docs -->
@@ -1231,24 +1312,6 @@
                         <li><i class="fas fa-check"></i>Route, Fax, Email, Print</li>
                         <li><i class="fas fa-check"></i>Secure Cloud Storage</li>
                         <li><i class="fas fa-check"></i>OCR & Search Capabilities</li>
-                    </ul>
-                    <a href="my-e-docs.html" class="cta-button">Learn More</a>
-                </div>
-
-                <!-- Claims Advantage for Group Health -->
-                <div class="product-card fade-in">
-                    <div class="product-icon">
-                        <i class="fas fa-heartbeat"></i>
-                    </div>
-                    <h3 class="product-title">Claims Advantage™ for Group Health</h3>
-                    <p class="product-description">
-                        Comprehensive group health claims administration platform built on 27+ years of claims management expertise. Seamlessly manage benefits for self-insured groups and health plans.
-                    </p>
-                    <ul class="product-features">
-                        <li><i class="fas fa-check"></i>Group Health Processing</li>
-                        <li><i class="fas fa-check"></i>Marketplace Health Plans Processing</li>
-                        <li><i class="fas fa-check"></i>Secure Cloud Storage</li>
-                        <li><i class="fas fa-check"></i>EDI</li>
                     </ul>
                     <a href="#contact" class="cta-button">Learn More</a>
                 </div>
@@ -1269,13 +1332,13 @@
                         <li><i class="fas fa-check"></i>Real-time Payment Processing</li>
                         <li><i class="fas fa-check"></i>Compliance Automation</li>
                     </ul>
-                    <a href="quickpaynet.html" class="cta-button">Learn More</a>
+                    <a href="#contact" class="cta-button">Learn More</a>
                 </div>
 
                 <!-- StayFit Plan -->
                 <div class="product-card fade-in">
                     <div class="product-icon">
-                        <i class="fas fa-heartbeat"></i>
+                        <i class="fas fa-heart"></i>
                     </div>
                     <h3 class="product-title">StayFit Plan™</h3>
                     <p class="product-description">
@@ -1288,7 +1351,7 @@
                         <li><i class="fas fa-check"></i>Wellness Coaching</li>
                         <li><i class="fas fa-check"></i>Cost Reduction Analytics</li>
                     </ul>
-                    <a href="stayfit.html" class="cta-button">Learn More</a>
+                    <a href="#contact" class="cta-button">Learn More</a>
                 </div>
 
                 <!-- Advanced Health Assessment -->
@@ -1307,7 +1370,7 @@
                         <li><i class="fas fa-check"></i>Population Health Insights</li>
                         <li><i class="fas fa-check"></i>Outcome Tracking</li>
                     </ul>
-                    <a href="aha.html" class="cta-button">Learn More</a>
+                    <a href="#contact" class="cta-button">Learn More</a>
                 </div>
             </div>
         </div>
@@ -1364,18 +1427,38 @@
                     Discover what sets us apart from the competition and why industry leaders trust us with their most critical claims operations.
                 </p>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="why-choose-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;">
                 <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-blue);">
                     <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">
-                        <i class="fas fa-hands-helping" style="margin-right: 0.5rem;"></i>
-                        Health Sharing Software
+                        <i class="fas fa-store" style="margin-right: 0.5rem;"></i>
+                        Marketplace Health Plans
                     </h4>
-                    <ul style="color: var(--text-secondary); line-height: 2; list-style: none; padding: 0; margin: 0;">
-                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Sharebox Processing</li>
-                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Marketplace Health Plans</li>
-                        <li><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Integration with CMS</li>
-                    </ul>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                        Comprehensive marketplace health plan administration with seamless integration and compliance management.
+                    </p>
+                    <p style="color: var(--text-secondary);"><i class="fas fa-check" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>Integration with CMS</p>
                 </div>
+                <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-teal);">
+                    <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">
+                        <i class="fas fa-hands-helping" style="margin-right: 0.5rem;"></i>
+                        Healthsharing Software
+                    </h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                        Purpose-built technology for health sharing organizations with streamlined member management and cost sharing workflows.
+                    </p>
+                    <p style="color: var(--text-secondary);"><i class="fas fa-check" style="color: var(--accent-teal); margin-right: 0.5rem;"></i>ShareBox Processing</p>
+                </div>
+                <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-gold);">
+                    <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">
+                        <i class="fas fa-robot" style="margin-right: 0.5rem;"></i>
+                        AI Integration
+                    </h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Cutting-edge artificial intelligence woven throughout the platform — from intelligent document processing to predictive analytics and automated compliance.
+                    </p>
+                </div>
+            </div>
+            <div class="why-choose-grid-2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem;">
                 <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-teal);">
                     <h4 style="color: var(--accent-teal); margin-bottom: 1rem;">
                         <i class="fas fa-sync" style="margin-right: 0.5rem;"></i>
@@ -1387,7 +1470,7 @@
                 </div>
                 <div class="glass-subtle" style="padding: 2rem; border-left: 4px solid var(--accent-gold);">
                     <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">
-                        <i class="fas fa-handshake" style="margin-right: 0.5rem;"></i>
+                        <i class="fas fa-trophy" style="margin-right: 0.5rem;"></i>
                         Proven Track Record
                     </h4>
                     <p style="color: var(--text-secondary); line-height: 1.6;">
@@ -1407,22 +1490,26 @@
                     Our comprehensive platform serves diverse industry verticals with specialized solutions tailored to unique regulatory and operational requirements.
                 </p>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="industries-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 3rem;">
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
                     <i class="fas fa-hard-hat" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
                     <h4>Workers' Compensation</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <i class="fas fa-hands-helping" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h4>Healthshare</h4>
+                </div>
+                <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
                     <h4>Group Health</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
-                    <h4>Self-Insured Groups</h4>
+                    <i class="fas fa-landmark" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h4>Government/State Fund</h4>
                 </div>
                 <div class="glass" style="padding: 2rem; text-align: center; transition: transform 0.3s ease;">
-                    <i class="fas fa-hands-helping" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
-                    <h4>Health Share Software</h4>
+                    <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h4>Self-Insured Employers</h4>
                 </div>
             </div>
         </div>
@@ -1532,7 +1619,7 @@
                     </div>
                     <h4 style="font-size:1.1rem;margin-bottom:0.3rem;">John J. Guiher, CPA, MBA</h4>
                     <p style="color:var(--accent-teal);font-weight:600;font-size:0.85rem;margin-bottom:1rem;">Senior Vice President & CTO</p>
-                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">Cofounded MCO Advantage LTD. Brings 20+ years of software development and consulting experience, including five years with Ernst & Young's Consulting Services Group.</p>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">Co-founded MCO Advantage and oversees the development and implementation of all software applications. Brings 20+ years of software development and consulting experience, including five years with Ernst & Young's Consulting Services Group.</p>
                 </div>
                 <div class="glass fade-in" style="padding:2rem;text-align:center;">
                     <div style="width:70px;height:70px;border-radius:50%;background:var(--glass-bg);border:2px solid var(--accent-blue);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;">
